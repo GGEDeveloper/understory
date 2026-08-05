@@ -4,6 +4,8 @@
  *   BUNDLE_ROOT=../sample-bundle pnpm agent:query  "What do we know about billing?"
  *   BUNDLE_ROOT=../sample-bundle pnpm agent:mutate "Add a concept about the users table"
  */
+import { loadEnvFile } from "../env.js";
+loadEnvFile();
 import { KnowledgeBase } from "../okf/index.js";
 import { runQuery, runMutation } from "./agent.js";
 

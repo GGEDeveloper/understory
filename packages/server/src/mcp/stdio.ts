@@ -5,8 +5,10 @@
  *     -e LLM_PROVIDER=openrouter -- node <repo>/packages/server/dist/mcp/stdio.js
  */
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { KnowledgeBase, resolveFallbackConfig, resolveModelConfig } from "@understory/core";
+import { KnowledgeBase, loadEnvFile, resolveFallbackConfig, resolveModelConfig } from "@understory/core";
 import { buildMcpServer } from "./server.js";
+
+loadEnvFile();
 
 const bundleRoot = process.env.BUNDLE_ROOT;
 if (!bundleRoot) {

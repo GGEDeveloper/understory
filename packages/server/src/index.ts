@@ -3,11 +3,13 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import express from "express";
 import cors from "cors";
-import { KnowledgeBase, resolveFallbackConfig, resolveModelConfig } from "@understory/core";
+import { KnowledgeBase, loadEnvFile, resolveFallbackConfig, resolveModelConfig } from "@understory/core";
 import { mcpRouter } from "./mcp/http.js";
 import { browseRouter } from "./api/browse.js";
 import { chatRouter } from "./api/chat.js";
 import { bearerAuth } from "./auth.js";
+
+loadEnvFile();
 
 const bundleRoot = process.env.BUNDLE_ROOT;
 if (!bundleRoot) {
